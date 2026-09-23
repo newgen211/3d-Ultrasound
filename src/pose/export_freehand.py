@@ -92,7 +92,7 @@ def main():
         imgs = np.stack([load_bin(j.with_suffix(".bin"), x) for j, x in zip(js, metas)])
         np.save(od / "frames.npy", imgs)
         H, W = imgs.shape[1:]; dur = (ts[-1] - ts[0]) / 1e9; fps = len(js) / max(dur, 1e-6)
-        vw = cv2.VideoWriter(str(od / "video.mp4"), cv2.VideoWriter_fourcc(*"mp4v"), max(fps, 1), (W, H), False)
+        vw = cv2.VideoWriter(str(od / "video.mp4"), cv2.VideoWriter_fourcc(*"avc1"), max(fps, 1), (W, H), False)
         for im in imgs: vw.write(im)
         vw.release()
 
